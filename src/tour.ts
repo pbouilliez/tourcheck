@@ -41,7 +41,7 @@ function firstByPrecedence(a: CallError, b: CallError): CallError {
 function okLine(details: Details, departures: Departure[]): OkLine {
   // ISO dates sort correctly as text, so no Date parsing is needed.
   const datesEarliestFirst = departures.map((departure) => departure.date).sort();
-  const prices = departures.map((departure) => departure.price);
+  const pricesLowestFirst = departures.map((departure) => departure.price).sort((a, b) => a - b);
   return {
     id: details.id,
     status: "ok",
@@ -50,8 +50,7 @@ function okLine(details: Details, departures: Departure[]): OkLine {
     currency: details.currency,
     departures: departures.length,
     next_departure: datesEarliestFirst[0] ?? null,
-    // Math.min() of an empty list is Infinity, not null.
-    min_price: prices.length > 0 ? Math.min(...prices) : null,
+    min_price: pricesLowestFirst[0] ?? null,
     seats_left: departures.reduce((sum, departure) => sum + departure.seats_left, 0),
   };
 }

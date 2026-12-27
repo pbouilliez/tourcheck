@@ -45,6 +45,12 @@ test("a tour without departures is ok, with no next departure and no price", () 
   });
 });
 
+test("a tour with very many departures does not crash the run", () => {
+  const departures = Array.from({ length: 200_000 }, (_, index) => ({ date: "2027-03-14", seats_left: 1, price: 300_000 - index }));
+  const line = mergeTour(1042, succeeded(peru), succeeded(departures));
+  assert.equal(line.status === "ok" && line.min_price, 100_001);
+});
+
 test("the tour fails when only the details call fails", () => {
   assert.deepEqual(mergeTour(1042, failed("timeout"), succeeded([])), { id: 1042, status: "failed", error: "timeout" });
 });
