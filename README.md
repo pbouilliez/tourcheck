@@ -31,15 +31,13 @@ The work is almost all waiting for HTTP, which suits Node's event loop: many req
 - **The limit counts requests, not tours** (`src/limiter.ts`). Calls queue first in, first out.
 - **Lines are written as they become ready, in input order** (`src/run.ts`), to show progress.
 - **A failed call is a value, not an exception** (`src/tour.ts`), so the merge sees both errors.
-- **The timeout covers the whole response but not the wait for a slot** (`src/api.ts`), and cancels the request.
-- **Where the assignment is silent:** a 200 that breaks off or has the wrong shape is an `upstream_error`. `--timeout 0s` is accepted, and the maximum is 24.8 days, the limit of a Node timer. A usage error prints no summary, because no run took place.
+- **The timeout covers the whole response but not the wait for a slot** (`src/api.ts`), and cancels the request. Whatever its value, Node's `fetch` gives up after 10 seconds without a connection or 5 minutes without data.
+- **Duplicate IDs run independently.** On neighbouring lines, requests may reach the API in either order. Preventing that would mean running them one by one.
+- **Where the assignment is silent:** a 200 that breaks off or has the wrong shape is an `upstream_error`. `--timeout 0s` is accepted. A usage error prints no summary.
 
 ## Left out
 
-Everything the assignment lists as out of scope, such as retries and caching. Also:
-
-- Requests for the same ID on neighbouring lines may reach the API in either order.
-- `main.ts` has no unit test. It was checked against the mock and the expected output.
+Everything the assignment lists as out of scope, such as retries and caching. `main.ts` has no unit test. It was checked against the mock and the expected output.
 
 ## How I used AI
 
