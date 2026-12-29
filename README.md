@@ -28,7 +28,7 @@ I chose TypeScript on Node.js because the work is almost all waiting for HTTP, w
 
 ## Decisions
 
-- **The limit counts requests, not tours** (`src/limiter.ts`), because each tour makes two.
+- **The limit counts requests, not tours** (`src/limiter.ts`), because each tour makes two. It is a semaphore with a queue, which is simple and fine for 10,000 lines. For millions, I would use a worker pool that reads the input as a stream.
 - **Lines are written as they become ready, in input order** (`src/run.ts`), so progress is visible and a crash keeps the lines already written.
 - **A failed call is a value, not an exception** (`src/tour.ts`), so the merge sees both errors.
 - **The timeout starts when a request is sent, not while it waits for a slot** (`src/api.ts`), so a busy queue never causes a timeout. When it fires, the request is cancelled.
@@ -37,7 +37,7 @@ I chose TypeScript on Node.js because the work is almost all waiting for HTTP, w
 
 ## Left out
 
-Everything the assignment lists as out of scope, and a unit test for `main.ts`.
+Everything the assignment lists as out of scope, and a unit test for `main.ts`. Long timeouts are not fully respected: Node's `fetch` gives up by itself after 10 seconds without a connection or 5 minutes without data.
 
 ## How I used AI
 
