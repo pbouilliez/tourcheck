@@ -24,7 +24,9 @@ flowchart LR
 
 ## Why TypeScript on Node
 
-The work is almost all waiting for HTTP, which suits Node's event loop: many requests at once without threads or locks. Argument parsing, `fetch` with cancellation and a test runner are built in, and Node runs TypeScript directly, without a build step. There are no runtime dependencies. The dev dependencies `typescript` and `@types/node` check the types, which Node does not.
+I chose TypeScript on Node.js because it balances development speed and maintainability. The work is almost all waiting for HTTP, which suits Node's event loop: many requests at once without threads or locks. Argument parsing, `fetch` with cancellation and a test runner are built in, and Node runs TypeScript directly, without a build step. Static typing catches errors early and makes the code easier to understand. There are no runtime dependencies. The dev dependencies `typescript` and `@types/node` check the types, which Node does not.
+
+It's also a stack I know well and have used extensively in previous roles, so I could focus on the challenge rather than on learning new tools.
 
 ## Decisions
 
