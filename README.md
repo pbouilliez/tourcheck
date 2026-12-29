@@ -3,7 +3,7 @@
 Reads tour IDs, calls two endpoints per tour, and writes one JSON line per tour in input order.
 
 ```
-node src/main.ts --input tours.txt --concurrency 10      # Node 22.18 or newer
+node src/main.ts --input tours.txt --concurrency 10      # Node 26 or newer
 docker build -t tourcheck .
 docker run --rm -i tourcheck --base-url <url> --concurrency 10 < tours.txt
 npm ci && npm test && npm run typecheck                  # for development
