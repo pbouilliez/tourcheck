@@ -41,4 +41,4 @@ Everything the assignment lists as out of scope, and a unit test for `main.ts`.
 
 ## How I used AI
 
-Claude Code wrote the plan, code and tests from the assignment, one pull request at a time. I approved the plan and its decisions, and reviewed each pull request.
+Claude Code (with custom skills) wrote the plan, code and tests from the assignment, one pull request at a time. I approved the plan and its decisions, and reviewed each pull request before merging. I then ran another agent to assess the completion of the tasks, once on Claude and once on Codex.
