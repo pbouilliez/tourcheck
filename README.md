@@ -31,7 +31,7 @@ I chose TypeScript on Node.js because the work is almost all waiting for HTTP, w
 - **The limit counts requests, not tours** (`src/limiter.ts`), because each tour makes two.
 - **Lines are written as they become ready, in input order** (`src/run.ts`), so progress is visible and a crash keeps the lines already written.
 - **A failed call is a value, not an exception** (`src/tour.ts`), so the merge sees both errors.
-- **The timeout cancels the request, and excludes the wait for a slot** (`src/api.ts`). Node's `fetch` also stops after 10 seconds without a connection or 5 minutes without data.
+- **The timeout starts when a request is sent, not while it waits for a slot** (`src/api.ts`), so a busy queue never causes a timeout. When it fires, the request is cancelled.
 - **Duplicate IDs run independently**, so neighbouring ones may reach the API in either order.
 - **Where the assignment is silent:** a 200 that breaks off or has the wrong shape is an `upstream_error`, because the server did answer. `--timeout 0s` is accepted, because no minimum is given. A usage error prints no summary, because nothing ran.
 
